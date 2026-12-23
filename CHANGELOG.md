@@ -185,6 +185,7 @@ package and the command stay `autoxgb`.
   source-map-js). Code is reformatted for black 26's stable style.
 
 ### Fixed
+- Worker tasks read and write `.CSV` and `.Parquet` files regardless of the case of the extension, as `autoxgb monitor` already does (#512).
 - `Config` rejects `default_test_size` outside (0, 1) and `default_n_trials` or `early_stopping_rounds` below 1 instead of storing them (#511).
 - `autoxgb forecast` accepts `.pq` Parquet files, as `train`, `validate` and `explain` already do (#513).
 - `PipelineEngine` checks a pipeline id before reading or writing its file: an id must be one plain name (letters, digits, `.`, `_`, `-`), and `GET /api/pipelines/{pipeline_id}` answers 404 for a malformed id.
